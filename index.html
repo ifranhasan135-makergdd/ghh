@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Niaz Teaching Days Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Niaz Teaching Days Tracker</h1>
+        <p>Track teaching days, lateness, and payment status each month.</p>
+      </header>
+
+      <section class="controls">
+        <div>
+          <label for="month">Month</label>
+          <input id="month" type="month" />
+        </div>
+        <button id="reset">Reset Month</button>
+        <button id="download">Download Data</button>
+      </section>
+
+      <section class="summary" aria-live="polite">
+        <div>
+          <h2>Niaz Teaching Days</h2>
+          <p><span id="teaching-count">0</span> / 20 days</p>
+        </div>
+        <div>
+          <h2>Status</h2>
+          <p id="status">In progress</p>
+        </div>
+        <div>
+          <h2>Late (5+ mins)</h2>
+          <p><span id="late-count">0</span> late days</p>
+          <p class="muted">Every 3 late days counts as 1 absent day.</p>
+          <p>Absent days from late rule: <span id="absent-count">0</span></p>
+        </div>
+        <div>
+          <h2>Payment</h2>
+          <div class="payment">
+            <label><input type="radio" name="paid" value="paid" /> Paid</label>
+            <label><input type="radio" name="paid" value="unpaid" /> Not Paid</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="calendar">
+        <div class="calendar-header">
+          <h2 id="month-label">Select a month</h2>
+          <div class="legend">
+            <span><span class="dot teaching"></span> Teaching day</span>
+            <span><span class="dot late"></span> Late 5+ mins</span>
+          </div>
+        </div>
+        <div class="weekday-row">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+      </section>
+
+      <section class="notes">
+        <h2>Notes</h2>
+        <textarea id="notes" rows="4" placeholder="Add any extra notes for this month..."></textarea>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
